@@ -1,8 +1,14 @@
 # ArchSec Reviewer
 
-A deterministic security architecture analysis tool for cloud-native, distributed and AI-enabled systems.
+Trace how data reaches privileged operations in a system design. This Python CLI turns a YAML architecture into a security review with prioritized paths, supporting evidence and checks for engineers.
 
-It analyzes structured YAML architectures to generate evidence-backed findings, prioritized attack paths and developer-friendly security reports.
+[Example architecture](examples/rag-system.yaml) · [Sample report](reports/rag-security-review.md) · [Run locally](#installation)
+
+## Example review
+
+**Where is a refund authorized?** In the customer support example, the design assumes backend authorization. The declared flows connect the model to the refund tool. [Path AP-006](reports/rag-security-review.md#ap-006) shows how a customer request reaches that operation.
+
+The sample report identifies two findings and seven modeled paths. Use the paths to decide what to verify. For the refund tool, check that the backend independently verifies who requested the refund and whether they can perform it. A modeled path alone cannot establish exploitability.
 
 ## Features
 
